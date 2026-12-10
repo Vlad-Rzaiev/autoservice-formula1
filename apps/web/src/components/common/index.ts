@@ -36,3 +36,5 @@ export { default as Cta } from './cta';
 export { ButtonLoader } from './buttons/button-loader';
 
 export { StatusBadge } from './status-badge';
+
+export { default as ListSkeleton } from './list-skeleton';

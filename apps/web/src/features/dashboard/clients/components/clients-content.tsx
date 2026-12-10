@@ -315,11 +315,11 @@ export default function ClientsContent({
                 <IconButton
                   asChild
                   variant="iconGhost"
-                  size="icon-lg"
+                  size="icon-2xl"
                   aria-label={t('table.viewProfile')}
                 >
                   <Link href={routes.dashboard.clients.detail(client._id)}>
-                    <FontAwesomeIcon icon={faEye} />
+                    <FontAwesomeIcon icon={faEye} className="text-xl" />
                   </Link>
                 </IconButton>
               </div>

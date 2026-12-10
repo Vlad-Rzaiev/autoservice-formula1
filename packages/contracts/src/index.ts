@@ -326,9 +326,13 @@ export {
   appointmentListResponseDataSchema,
   appointmentsListResponseSchema,
   appointmentResponseSchema,
+  appointmentsListPaginationSchema,
 } from './appointment/appointment-response.schemas.js';
 
-export { AppointmentListResponseData } from './appointment/appointment-response.schemas.js';
+export {
+  AppointmentListResponseData,
+  AppointmentsListPagination,
+} from './appointment/appointment-response.schemas.js';
 
 export {
   dashboardSummarySchema,

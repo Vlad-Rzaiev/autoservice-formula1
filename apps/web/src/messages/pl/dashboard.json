@@ -1,5 +1,37 @@
 {
-  "appointments": {},
+  "appointments": {
+    "title": "Rezerwacje serwisowe",
+    "description": "Przeglądaj rezerwacje klientów, śledź harmonogram serwisu i kontroluj statusy realizacji.",
+    "search-placeholder": "Szukaj według klienta, pojazdu lub usługi...",
+    "loading-title": "Ładowanie rezerwacji",
+    "loading-description": "Poczekaj, aż lista rezerwacji zostanie załadowana.",
+    "error-title": "Nie udało się załadować rezerwacji",
+    "error-description": "Wystąpił błąd podczas ładowania rezerwacji. Spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
+    "no-results-title": "Nie znaleziono wyników",
+    "no-results-description": "Nie znaleziono rezerwacji pasujących do wyszukiwania. Spróbuj zmienić wyszukiwaną frazę.",
+    "empty-title": "Brak rezerwacji",
+    "empty-description": "Rezerwacje klientów pojawią się tutaj po ich utworzeniu.",
+    "table": {
+      "mechanic": "Mechanik",
+      "car": "Pojazd",
+      "license-plate": "Numer rejestracyjny",
+      "year": "Rok",
+      "client": "Klient",
+      "phone": "Telefon",
+      "service": "Usługa",
+      "duration": "Czas trwania",
+      "status": "Status",
+      "title": "Nazwa",
+      "actions": "Akcje"
+    },
+    "pagination": {
+      "showing": "Wyświetlono {from}–{to} z {total} rezerwacji",
+      "page": "Strona {page} z {totalPages}",
+      "previous": "Poprzednia",
+      "next": "Następna"
+    }
+  },
 
   "home": {
     "title": "Witaj, {name}!",
@@ -213,7 +245,8 @@
         "year": "Rok",
         "license-plate": "Numer rejestracyjny",
         "vin": "VIN",
-        "mileage": "Przebieg"
+        "mileage": "Przebieg",
+        "actions": "Akcje"
       },
       "unknown-license-plate": "Nie podano",
       "unknown-mileage": "Nie podano",

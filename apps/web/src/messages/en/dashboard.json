@@ -1,5 +1,37 @@
 {
-  "appointments": {},
+  "appointments": {
+    "title": "Appointments",
+    "description": "View customer appointments, track the service schedule, and monitor appointment statuses.",
+    "search-placeholder": "Search by customer, vehicle, or service...",
+    "loading-title": "Loading appointments",
+    "loading-description": "Please wait while the appointments are being loaded.",
+    "error-title": "Failed to load appointments",
+    "error-description": "An error occurred while loading appointments. Please try again.",
+    "retry": "Try again",
+    "no-results-title": "No results found",
+    "no-results-description": "No appointments match your search. Try changing your search query.",
+    "empty-title": "No appointments yet",
+    "empty-description": "Customer appointments will appear here once they have been created.",
+    "table": {
+      "mechanic": "Mechanic",
+      "car": "Vehicle",
+      "license-plate": "License plate",
+      "year": "Year",
+      "client": "Customer",
+      "phone": "Phone",
+      "service": "Service",
+      "duration": "Duration",
+      "status": "Status",
+      "title": "Title",
+      "actions": "Actions"
+    },
+    "pagination": {
+      "showing": "Showing {from}–{to} of {total} appointments",
+      "page": "Page {page} of {totalPages}",
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
 
   "home": {
     "title": "Welcome, {name}!",
@@ -214,7 +246,8 @@
         "year": "Year",
         "license-plate": "License plate",
         "vin": "VIN",
-        "mileage": "Mileage"
+        "mileage": "Mileage",
+        "actions": "Actions"
       },
       "unknown-license-plate": "Not specified",
       "unknown-mileage": "Not specified",

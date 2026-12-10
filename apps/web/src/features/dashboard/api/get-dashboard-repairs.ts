@@ -15,7 +15,7 @@ export async function getDashboardRepairs({
   const response = await apiClient.get<RepairsListResponse>('/repairs', {
     params: {
       page: 1,
-      limit: 20,
+      limit: 10,
     },
     signal,
   });
