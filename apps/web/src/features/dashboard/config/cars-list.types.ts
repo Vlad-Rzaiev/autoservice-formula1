@@ -7,6 +7,7 @@ export interface CarsListLabels {
   unknownLicensePlate: string;
   unknownMileage: string;
   mileageUnit: string;
+  actions: string;
 }
 
 export interface CarsPaginationLabels {

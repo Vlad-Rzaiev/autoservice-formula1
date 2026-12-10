@@ -1,12 +1,13 @@
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGaugeHigh } from '@fortawesome/free-solid-svg-icons';
+import { faCarTunnel, faGaugeHigh } from '@fortawesome/free-solid-svg-icons';
 import type { CarDto } from '@autoservice/contracts';
 import { Badge } from '@/components/ui/badge';
 import CarThumbnail from './car-thumbnail';
 import type { CarsListLabels } from '../../config/cars-list.types';
 import { routes } from '@/config';
+import { IconButton } from '@/components/common';
 
 interface CarCardProps {
   car: CarDto;
@@ -24,30 +25,40 @@ export default function CarCard({ car, labels }: CarCardProps) {
       <div className="flex items-start gap-3">
         <CarThumbnail car={car} />
 
-        <div className="min-w-0 flex-1">
-          <Link
-            href={routes.dashboard.cars.detail(car._id)}
-            className="font-semibold text-foreground transition-colors hover:text-primary hover:underline hover:underline-offset-4 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {car.brand} {car.model}
-          </Link>
+        <div className="flex justify-between min-w-0 flex-1">
+          <div>
+            <h2 className="font-semibold text-foreground">
+              {car.brand} {car.model}
+            </h2>
 
-          <p className="mt-1 text-sm text-muted-foreground">
-            {car.year}
-            {car.generation ? ` · ${car.generation}` : ''}
-          </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {car.year}
+              {car.generation ? ` · ${car.generation}` : ''}
+            </p>
 
-          <div className="mt-3">
-            {car.licensePlate ? (
-              <Badge variant="outline" className="font-mono tracking-wide">
-                {car.licensePlate}
-              </Badge>
-            ) : (
-              <span className="text-sm text-muted-foreground">
-                {labels.unknownLicensePlate}
-              </span>
-            )}
+            <div className="mt-3">
+              {car.licensePlate ? (
+                <Badge variant="outline" className="font-mono tracking-wide">
+                  {car.licensePlate}
+                </Badge>
+              ) : (
+                <span className="text-sm text-muted-foreground">
+                  {labels.unknownLicensePlate}
+                </span>
+              )}
+            </div>
           </div>
+
+          <IconButton
+            asChild
+            variant="iconGhost"
+            size="icon-2xl"
+            aria-label="car view"
+          >
+            <Link href={routes.dashboard.cars.detail(car._id)}>
+              <FontAwesomeIcon icon={faCarTunnel} className="text-xl" />
+            </Link>
+          </IconButton>
         </div>
       </div>
 

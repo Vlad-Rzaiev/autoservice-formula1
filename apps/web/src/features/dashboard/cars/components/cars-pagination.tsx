@@ -7,7 +7,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from '@/components/ui/pagination';
+} from '@/components/ui';
 
 import type { CarsPaginationLabels } from '../../config/cars-list.types';
 

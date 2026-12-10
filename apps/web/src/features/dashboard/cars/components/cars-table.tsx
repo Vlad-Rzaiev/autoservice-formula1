@@ -1,12 +1,21 @@
 import { Link } from '@/i18n/navigation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGaugeHigh } from '@fortawesome/free-solid-svg-icons';
+import { faCarTunnel, faGaugeHigh } from '@fortawesome/free-solid-svg-icons';
 import { useLocale } from 'next-intl';
 import type { CarDto } from '@autoservice/contracts';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui';
 import { Badge } from '@/components/ui/badge';
 import CarThumbnail from './car-thumbnail';
 import type { CarsListLabels } from '../../config/cars-list.types';
 import { routes } from '@/config';
+import { IconButton } from '@/components/common';
 
 interface CarsTableProps {
   cars: CarDto[];
@@ -22,41 +31,34 @@ export default function CarsTable({ cars, labels }: CarsTableProps) {
   return (
     <div className="hidden overflow-hidden rounded-xl border border-border bg-card md:block">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-190 text-left text-sm">
-          <thead className="bg-muted/40 text-muted-foreground">
-            <tr>
-              <th scope="col" className="px-4 py-3 font-medium">
-                {labels.car}
-              </th>
-              <th scope="col" className="px-4 py-3 font-medium">
-                {labels.year}
-              </th>
-              <th scope="col" className="px-4 py-3 font-medium">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="pl-16">{labels.car}</TableHead>
+              <TableHead className="text-center">{labels.year}</TableHead>
+              <TableHead className="text-center">
                 {labels.licensePlate}
-              </th>
-              <th scope="col" className="px-4 py-3 font-medium">
-                {labels.vin}
-              </th>
-              <th scope="col" className="px-4 py-3 font-medium">
-                {labels.mileage}
-              </th>
-            </tr>
-          </thead>
+              </TableHead>
+              <TableHead className="text-center">{labels.vin}</TableHead>
+              <TableHead className="text-center">{labels.mileage}</TableHead>
+              <TableHead className="text-center">{labels.actions}</TableHead>
+            </TableRow>
+          </TableHeader>
 
-          <tbody className="divide-y divide-border">
+          <TableBody>
             {cars.map((car) => (
-              <tr key={car._id} className="transition-colors hover:bg-muted/30">
-                <td className="px-4 py-4">
+              <TableRow
+                key={car._id}
+                className="transition-colors hover:bg-muted/30"
+              >
+                <TableCell>
                   <div className="flex items-center gap-3">
                     <CarThumbnail car={car} />
 
                     <div className="min-w-0">
-                      <Link
-                        href={routes.dashboard.cars.detail(car._id)}
-                        className="font-semibold text-foreground transition-colors hover:text-primary hover:underline hover:underline-offset-4 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
+                      <h2 className="font-semibold text-foreground ">
                         {car.brand} {car.model}
-                      </Link>
+                      </h2>
 
                       {car.generation && (
                         <p className="mt-1 text-xs text-muted-foreground">
@@ -65,13 +67,11 @@ export default function CarsTable({ cars, labels }: CarsTableProps) {
                       )}
                     </div>
                   </div>
-                </td>
+                </TableCell>
 
-                <td className="px-4 py-4 tabular-nums text-foreground">
-                  {car.year}
-                </td>
+                <TableCell className="text-center">{car.year}</TableCell>
 
-                <td className="px-4 py-4">
+                <TableCell className="text-center">
                   {car.licensePlate ? (
                     <Badge
                       variant="outline"
@@ -84,15 +84,15 @@ export default function CarsTable({ cars, labels }: CarsTableProps) {
                       {labels.unknownLicensePlate}
                     </span>
                   )}
-                </td>
+                </TableCell>
 
-                <td className="px-4 py-4">
+                <TableCell className="text-center">
                   <span className="font-mono text-xs text-muted-foreground">
                     {car.vin}
                   </span>
-                </td>
+                </TableCell>
 
-                <td className="px-4 py-4">
+                <TableCell className="text-center">
                   {car.mileage !== null ? (
                     <span className="inline-flex items-center gap-2 whitespace-nowrap text-foreground">
                       <FontAwesomeIcon
@@ -110,11 +110,24 @@ export default function CarsTable({ cars, labels }: CarsTableProps) {
                       {labels.unknownMileage}
                     </span>
                   )}
-                </td>
-              </tr>
+                </TableCell>
+
+                <TableCell className="text-center">
+                  <IconButton
+                    asChild
+                    variant="iconGhost"
+                    size="icon-lg"
+                    aria-label="view-car"
+                  >
+                    <Link href={routes.dashboard.cars.detail(car._id)}>
+                      <FontAwesomeIcon icon={faCarTunnel} />
+                    </Link>
+                  </IconButton>
+                </TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
     </div>
   );

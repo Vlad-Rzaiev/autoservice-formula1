@@ -13,7 +13,6 @@ import {
   faGears,
   faIdCard,
   faPencil,
-  faScrewdriverWrench,
 } from '@fortawesome/free-solid-svg-icons';
 import type { UserRole } from '@autoservice/contracts';
 import { Container, Section } from '@/components/layout';
@@ -42,7 +41,6 @@ export default function CarDetailsHero({
   mileage,
   userRole,
   onEdit,
-  onViewRepairs,
 }: CarDetailsHeroProps) {
   const t = useTranslations('dashboard.car.hero');
   const locale = useLocale();
@@ -256,21 +254,6 @@ export default function CarDetailsHero({
               >
                 <FontAwesomeIcon icon={faPencil} aria-hidden="true" />
                 {t('edit')}
-              </Button>
-            )}
-
-            {onViewRepairs && (
-              <Button
-                type="button"
-                onClick={onViewRepairs}
-                variant="outline"
-                className="cursor-pointer gap-2 mt-4"
-              >
-                <FontAwesomeIcon
-                  icon={faScrewdriverWrench}
-                  aria-hidden="true"
-                />
-                {t('viewRepairs')}
               </Button>
             )}
           </div>

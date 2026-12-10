@@ -10,7 +10,6 @@ import type { CarsListQuery } from '@autoservice/contracts';
 import {
   useCars,
   CarsListContent,
-  CarsListSkeleton,
   CarsSearch,
   CarsStatCards,
   type CarsListLabels,
@@ -19,6 +18,7 @@ import {
 import { useAuth } from '@/providers';
 import { Section, Container } from '@/components/layout';
 import { QueryState } from '@/components/states';
+import { ListSkeleton } from '@/components/common';
 
 const PAGE_SIZE = 10;
 const SEARCH_DEBOUNCE_MS = 300;
@@ -72,6 +72,7 @@ export default function AllCarsPage() {
     unknownLicensePlate: t('unknown-license-plate'),
     unknownMileage: t('unknown-mileage'),
     mileageUnit: t('mileage-unit'),
+    actions: t('columns.actions'),
   };
 
   const paginationLabels: CarsPaginationLabels = {
@@ -117,9 +118,7 @@ export default function AllCarsPage() {
           isEmpty={Boolean(data && data.items.length === 0)}
           loadingMessage={t('loading-title')}
           loadingDescription={t('loading-description')}
-          loadingContent={
-            <CarsListSkeleton loadingLabel={t('loading-title')} />
-          }
+          loadingContent={<ListSkeleton loadingLabel={t('loading-title')} />}
           errorMessage={t('error-title')}
           errorDescription={t('error-description')}
           retryLabel={t('retry')}

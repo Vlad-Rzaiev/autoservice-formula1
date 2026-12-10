@@ -42,10 +42,6 @@ export default function CarDetails({ carId }: CarDetailsProps) {
     router.push(routes.dashboard.cars.edit(carId));
   };
 
-  const handleViewRepairs = () => {
-    router.push(routes.dashboard.cars.repairs(carId));
-  };
-
   return (
     <QueryState
       isPending={isPending}
@@ -113,7 +109,6 @@ export default function CarDetails({ carId }: CarDetailsProps) {
             mileage={car.mileage}
             userRole={user?.role}
             onEdit={handleEditCar}
-            onViewRepairs={handleViewRepairs}
           />
 
           <CarTechnicalSpecifications
