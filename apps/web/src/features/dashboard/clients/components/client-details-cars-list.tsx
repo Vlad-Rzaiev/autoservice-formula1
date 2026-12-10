@@ -44,6 +44,7 @@ export default function ClientCarsList({ clientId }: ClientCarsListProps) {
     unknownLicensePlate: t('columns.unknown-license-plate'),
     unknownMileage: t('columns.unknown-mileage'),
     mileageUnit: t('columns.mileage-unit'),
+    actions: t('actions'),
   };
 
   return (
