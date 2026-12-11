@@ -50,7 +50,11 @@ export default function AppointmentsListContent({
 
       <div className="space-y-3 md:hidden">
         {appointments.map((appointment) => (
-          <AppointmentCard key={appointment._id} />
+          <AppointmentCard
+            key={appointment._id}
+            appointment={appointment}
+            labels={listLabels}
+          />
         ))}
       </div>
 

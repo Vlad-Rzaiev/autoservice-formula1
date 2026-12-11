@@ -1,4 +1,5 @@
 import type { AppointmentsListPagination } from '@autoservice/contracts';
+import type { AppointmentsPaginationLabels } from '../../config/appointments-list.types';
 import {
   Pagination,
   PaginationContent,
@@ -11,12 +12,7 @@ import {
 
 interface AppointmentsPaginationProps {
   pagination: AppointmentsListPagination;
-  labels: {
-    showing: string;
-    page: string;
-    previous: string;
-    next: string;
-  };
+  labels: AppointmentsPaginationLabels;
   isFetching: boolean;
   onPrevious: () => void;
   onNext: () => void;
