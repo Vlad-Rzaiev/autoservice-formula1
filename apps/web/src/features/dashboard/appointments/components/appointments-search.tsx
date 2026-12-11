@@ -14,7 +14,7 @@ export default function AppointmentsSearch({
   onChange,
 }: AppointmentsSearchProps) {
   return (
-    <div className="relative w-full">
+    <div className="relative w-full mb-4">
       <FontAwesomeIcon
         icon={faMagnifyingGlass}
         aria-hidden="true"
