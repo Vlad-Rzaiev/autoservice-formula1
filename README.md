@@ -75,24 +75,24 @@ It combines a **public multilingual auto service website** with a **role-based C
 
 There are four roles: `owner`, `manager`, `mechanic`, `client`. New registrations always become `client`.
 
-| Capability                          | Owner | Manager | Mechanic     | Client             |
-| ----------------------------------- | :---: | :-----: | :----------: | :----------------: |
-| View public website                 |   ✓   |    ✓    |      ✓       |         ✓          |
-| View all clients                    |   ✓   |    ✓    | ✓ (list)     |         —          |
-| View cars                           |  all  |   all   | assigned     | own                |
-| Create car                          |   ✓   | ✓ (for clients) | —    | own                |
-| Update car                          |   ✓   |    ✓    |      —       | own                |
-| Delete car                          |   ✓   |    —    |      —       | own                |
-| Create appointment                  |   ✓   |    ✓    |      —       | for themselves     |
-| Edit appointment                    |   ✓   |    ✓    |      —       | own, only `pending`|
-| Confirm / cancel / no-show          |   ✓   |    ✓    |      —       |         —          |
-| Start / complete appointment        |   ✓   |    ✓    |  assigned    |         —          |
-| Create repair request               |   ✓   |    ✓    |      —       |         ✓          |
-| Accept / cancel repair              |   ✓   |    ✓    |      —       |         —          |
-| Start / pause / resume / complete   |   ✓   |    ✓    |  assigned    |         —          |
-| Request approval for extra work     |   ✓   |    ✓    |  assigned    |         —          |
-| Approve extra work                  | phone | phone   |      —       | in the app         |
-| Create services (catalog)           |   ✓   |    ✓    |      —       |         —          |
+| Capability                        | Owner |     Manager     | Mechanic |       Client        |
+| --------------------------------- | :---: | :-------------: | :------: | :-----------------: |
+| View public website               |   ✓   |        ✓        |    ✓     |          ✓          |
+| View all clients                  |   ✓   |        ✓        | ✓ (list) |          —          |
+| View cars                         |  all  |       all       | assigned |         own         |
+| Create car                        |   ✓   | ✓ (for clients) |    —     |         own         |
+| Update car                        |   ✓   |        ✓        |    —     |         own         |
+| Delete car                        |   ✓   |        —        |    —     |         own         |
+| Create appointment                |   ✓   |        ✓        |    —     |   for themselves    |
+| Edit appointment                  |   ✓   |        ✓        |    —     | own, only `pending` |
+| Confirm / cancel / no-show        |   ✓   |        ✓        |    —     |          —          |
+| Start / complete appointment      |   ✓   |        ✓        | assigned |          —          |
+| Create repair request             |   ✓   |        ✓        |    —     |          ✓          |
+| Accept / cancel repair            |   ✓   |        ✓        |    —     |          —          |
+| Start / pause / resume / complete |   ✓   |        ✓        | assigned |          —          |
+| Request approval for extra work   |   ✓   |        ✓        | assigned |          —          |
+| Approve extra work                | phone |      phone      |    —     |     in the app      |
+| Create services (catalog)         |   ✓   |        ✓        |    —     |          —          |
 
 > Route-level checks live in `authorize(...)` middleware; the fine-grained rules above are enforced in the service layer of each module (`apps/api/src/modules/*`).
 
@@ -252,20 +252,20 @@ Everything that crosses the network boundary is defined once here: request schem
 
 ## Data model
 
-| Model                | Purpose                                                                                          |
-| -------------------- | ------------------------------------------------------------------------------------------------ |
-| `users`              | Accounts with `role`, `emailVerified`, `isActive`; sequential public `userId` from a counter     |
-| `sessions`           | Hashed refresh tokens with expiry                                                                |
-| email verification / password reset tokens | Hashed one-time tokens with expiry                                          |
-| `cars`               | Owner, brand/model/year, VIN (unique), license plate, mileage, body/fuel/transmission, photos    |
-| `appointments`       | Client, car, service, assigned mechanic, time slot, status, optional link to a repair            |
-| `repairs`            | Client, car, mechanic, status, diagnosis, costs, mileage, before/after photos, approval record   |
-| repair items         | Works and parts of a repair: quantity, unit price, total price, source                           |
-| `services`           | Public catalog entries with category, icon, slug, localized translations                         |
-| `mechanics`          | Public profiles with localized text, certificates, specializations, work directions              |
-| `specializations`, `work-directions` | Lookup data for mechanics and services                                           |
-| completed works      | Public portfolio entries with before/after images and localized text                             |
-| `counters`           | Atomic counters (user IDs, service sort order)                                                   |
+| Model                                      | Purpose                                                                                        |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `users`                                    | Accounts with `role`, `emailVerified`, `isActive`; sequential public `userId` from a counter   |
+| `sessions`                                 | Hashed refresh tokens with expiry                                                              |
+| email verification / password reset tokens | Hashed one-time tokens with expiry                                                             |
+| `cars`                                     | Owner, brand/model/year, VIN (unique), license plate, mileage, body/fuel/transmission, photos  |
+| `appointments`                             | Client, car, service, assigned mechanic, time slot, status, optional link to a repair          |
+| `repairs`                                  | Client, car, mechanic, status, diagnosis, costs, mileage, before/after photos, approval record |
+| repair items                               | Works and parts of a repair: quantity, unit price, total price, source                         |
+| `services`                                 | Public catalog entries with category, icon, slug, localized translations                       |
+| `mechanics`                                | Public profiles with localized text, certificates, specializations, work directions            |
+| `specializations`, `work-directions`       | Lookup data for mechanics and services                                                         |
+| completed works                            | Public portfolio entries with before/after images and localized text                           |
+| `counters`                                 | Atomic counters (user IDs, service sort order)                                                 |
 
 ---
 
@@ -317,70 +317,70 @@ Base URL: `/api/v1`. Health checks are outside the versioned prefix.
 
 ### Health
 
-| Method | Path            | Description                              |
-| ------ | --------------- | ---------------------------------------- |
-| GET    | `/health/live`  | Process is running                       |
+| Method | Path            | Description                                 |
+| ------ | --------------- | ------------------------------------------- |
+| GET    | `/health/live`  | Process is running                          |
 | GET    | `/health/ready` | `200` when MongoDB is connected, else `503` |
 
 ### Auth — `/auth`
 
-| Method | Path                          | Access        | Description                         |
-| ------ | ----------------------------- | ------------- | ----------------------------------- |
-| POST   | `/register`                   | public        | Create a `client` account, send verification email |
-| POST   | `/login`                      | public        | Returns user and access token, sets refresh cookie |
-| POST   | `/refresh`                    | cookie        | Rotate refresh token, return new access token |
-| POST   | `/logout`                     | cookie        | End the session                     |
-| GET    | `/me`                         | authenticated | Current user                        |
-| GET    | `/verify-email?token=`        | public        | Confirm email                       |
-| POST   | `/resend-verification-email`  | authenticated | Resend verification (rate limited)  |
-| POST   | `/request-reset-email`        | public        | Send password reset email           |
-| POST   | `/reset-password`             | public        | Set a new password with a reset token |
+| Method | Path                         | Access        | Description                                        |
+| ------ | ---------------------------- | ------------- | -------------------------------------------------- |
+| POST   | `/register`                  | public        | Create a `client` account, send verification email |
+| POST   | `/login`                     | public        | Returns user and access token, sets refresh cookie |
+| POST   | `/refresh`                   | cookie        | Rotate refresh token, return new access token      |
+| POST   | `/logout`                    | cookie        | End the session                                    |
+| GET    | `/me`                        | authenticated | Current user                                       |
+| GET    | `/verify-email?token=`       | public        | Confirm email                                      |
+| POST   | `/resend-verification-email` | authenticated | Resend verification (rate limited)                 |
+| POST   | `/request-reset-email`       | public        | Send password reset email                          |
+| POST   | `/reset-password`            | public        | Set a new password with a reset token              |
 
 ### Public catalog
 
-| Method | Path                           | Description                |
-| ------ | ------------------------------ | -------------------------- |
-| GET    | `/services`, `/services/:slug` | Services catalog           |
-| GET    | `/mechanics`, `/mechanics/:id` | Mechanic profiles          |
-| GET    | `/completed-works`, `/completed-works/:id` | Completed works portfolio |
-| GET    | `/specializations`, `/specializations/:id` | Specializations |
-| GET    | `/work-directions`, `/work-directions/:id` | Work directions |
-| POST   | `/services`                    | Create a service (owner, manager) |
+| Method | Path                                       | Description                       |
+| ------ | ------------------------------------------ | --------------------------------- |
+| GET    | `/services`, `/services/:slug`             | Services catalog                  |
+| GET    | `/mechanics`, `/mechanics/:id`             | Mechanic profiles                 |
+| GET    | `/completed-works`, `/completed-works/:id` | Completed works portfolio         |
+| GET    | `/specializations`, `/specializations/:id` | Specializations                   |
+| GET    | `/work-directions`, `/work-directions/:id` | Work directions                   |
+| POST   | `/services`                                | Create a service (owner, manager) |
 
 ### CRM (authenticated)
 
-| Method | Path                                   | Roles                         | Description                     |
-| ------ | -------------------------------------- | ----------------------------- | ------------------------------- |
-| GET    | `/dashboard/summary`                   | all                           | Role-scoped counters            |
-| GET    | `/clients`                             | owner, manager, mechanic      | List clients                    |
-| GET    | `/clients/:clientId`                   | all (clients: self)           | Client details                  |
-| GET    | `/cars`, `/cars/:carId`                | all (scoped)                  | List / get cars                 |
-| POST   | `/cars`                                | owner, manager, client        | Create a car                    |
-| POST   | `/cars/photo-upload-signature`         | owner, manager, client        | Cloudinary upload signature     |
-| PATCH  | `/cars/:id`                            | role + ownership checks       | Update a car                    |
-| DELETE | `/cars/:id`                            | owner, client (own)           | Delete a car                    |
-| GET    | `/appointments`, `/appointments/:id`   | all (scoped)                  | List / get appointments         |
-| POST   | `/appointments`                        | owner, manager, client        | Create an appointment           |
-| PATCH  | `/appointments/:id`                    | owner, manager, client (own)  | Update an appointment           |
-| PATCH  | `/appointments/:id/confirm`            | owner, manager                | `pending → confirmed`           |
-| PATCH  | `/appointments/:id/start`              | owner, manager, mechanic      | `confirmed → in_progress`       |
-| PATCH  | `/appointments/:id/complete`           | owner, manager, mechanic      | `in_progress → completed`       |
-| PATCH  | `/appointments/:id/cancel`             | owner, manager                | `pending/confirmed → cancelled` |
-| PATCH  | `/appointments/:id/no-show`            | owner, manager                | `confirmed → no_show`           |
-| GET    | `/repairs`, `/repairs/:id`             | all (scoped)                  | List / get repairs              |
-| GET    | `/repairs/clients/:clientId/history`   | all (scoped)                  | Repair history of a client      |
-| POST   | `/repairs`                             | owner, manager, client        | Create a repair request         |
-| PATCH  | `/repairs/:id`                         | owner, manager, mechanic      | Update a repair                 |
-| POST   | `/repairs/:id/accept`                  | owner, manager                | `pending → accepted`            |
-| POST   | `/repairs/:id/start`                   | owner, manager, mechanic      | `accepted → in_progress`        |
-| POST   | `/repairs/:id/waiting-parts`           | owner, manager, mechanic      | `in_progress → waiting_parts`   |
-| POST   | `/repairs/:id/resume`                  | owner, manager, mechanic      | `waiting_parts → in_progress`   |
-| POST   | `/repairs/:id/request-approval`        | owner, manager, mechanic      | `in_progress → awaiting_approval` |
-| POST   | `/repairs/:id/approve`                 | owner, manager, client        | `awaiting_approval → in_progress` |
-| POST   | `/repairs/:id/cancel`                  | owner, manager                | `pending/awaiting_approval → cancelled` |
-| POST   | `/repairs/:id/complete`                | owner, manager, mechanic      | `in_progress → completed`       |
-| GET/POST | `/repairs/:id/items`                 | role + access checks          | List / add repair items         |
-| PATCH/DELETE | `/repairs/:id/items/:itemId`     | role + access checks          | Update / delete a repair item   |
+| Method       | Path                                 | Roles                        | Description                             |
+| ------------ | ------------------------------------ | ---------------------------- | --------------------------------------- |
+| GET          | `/dashboard/summary`                 | all                          | Role-scoped counters                    |
+| GET          | `/clients`                           | owner, manager, mechanic     | List clients                            |
+| GET          | `/clients/:clientId`                 | all (clients: self)          | Client details                          |
+| GET          | `/cars`, `/cars/:carId`              | all (scoped)                 | List / get cars                         |
+| POST         | `/cars`                              | owner, manager, client       | Create a car                            |
+| POST         | `/cars/photo-upload-signature`       | owner, manager, client       | Cloudinary upload signature             |
+| PATCH        | `/cars/:id`                          | role + ownership checks      | Update a car                            |
+| DELETE       | `/cars/:id`                          | owner, client (own)          | Delete a car                            |
+| GET          | `/appointments`, `/appointments/:id` | all (scoped)                 | List / get appointments                 |
+| POST         | `/appointments`                      | owner, manager, client       | Create an appointment                   |
+| PATCH        | `/appointments/:id`                  | owner, manager, client (own) | Update an appointment                   |
+| PATCH        | `/appointments/:id/confirm`          | owner, manager               | `pending → confirmed`                   |
+| PATCH        | `/appointments/:id/start`            | owner, manager, mechanic     | `confirmed → in_progress`               |
+| PATCH        | `/appointments/:id/complete`         | owner, manager, mechanic     | `in_progress → completed`               |
+| PATCH        | `/appointments/:id/cancel`           | owner, manager               | `pending/confirmed → cancelled`         |
+| PATCH        | `/appointments/:id/no-show`          | owner, manager               | `confirmed → no_show`                   |
+| GET          | `/repairs`, `/repairs/:id`           | all (scoped)                 | List / get repairs                      |
+| GET          | `/repairs/clients/:clientId/history` | all (scoped)                 | Repair history of a client              |
+| POST         | `/repairs`                           | owner, manager, client       | Create a repair request                 |
+| PATCH        | `/repairs/:id`                       | owner, manager, mechanic     | Update a repair                         |
+| POST         | `/repairs/:id/accept`                | owner, manager               | `pending → accepted`                    |
+| POST         | `/repairs/:id/start`                 | owner, manager, mechanic     | `accepted → in_progress`                |
+| POST         | `/repairs/:id/waiting-parts`         | owner, manager, mechanic     | `in_progress → waiting_parts`           |
+| POST         | `/repairs/:id/resume`                | owner, manager, mechanic     | `waiting_parts → in_progress`           |
+| POST         | `/repairs/:id/request-approval`      | owner, manager, mechanic     | `in_progress → awaiting_approval`       |
+| POST         | `/repairs/:id/approve`               | owner, manager, client       | `awaiting_approval → in_progress`       |
+| POST         | `/repairs/:id/cancel`                | owner, manager               | `pending/awaiting_approval → cancelled` |
+| POST         | `/repairs/:id/complete`              | owner, manager, mechanic     | `in_progress → completed`               |
+| GET/POST     | `/repairs/:id/items`                 | role + access checks         | List / add repair items                 |
+| PATCH/DELETE | `/repairs/:id/items/:itemId`         | role + access checks         | Update / delete a repair item           |
 
 List endpoints support pagination (`page`, `limit`) and, where relevant, `search` and filters such as `status`.
 
@@ -390,15 +390,15 @@ List endpoints support pagination (`page`, `limit`) and, where relevant, `search
 
 All routes are prefixed with a locale: `/pl`, `/en`, `/uk`.
 
-| Area      | Routes                                                                                                  |
-| --------- | ------------------------------------------------------------------------------------------------------- |
-| Public    | `/`, `/services`, `/services/[slug]`, `/mechanics`, `/mechanics/[id]`, `/warranty`, `/contacts`, `/booking` |
-| Auth      | `/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`                           |
-| Dashboard | `/dashboard`, `/dashboard/profile`, `/dashboard/settings`                                               |
-|           | `/dashboard/clients`, `/dashboard/clients/[id]`                                                         |
+| Area      | Routes                                                                                                                        |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Public    | `/`, `/services`, `/services/[slug]`, `/mechanics`, `/mechanics/[id]`, `/warranty`, `/contacts`, `/booking`                   |
+| Auth      | `/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`                                                 |
+| Dashboard | `/dashboard`, `/dashboard/profile`, `/dashboard/settings`                                                                     |
+|           | `/dashboard/clients`, `/dashboard/clients/[id]`                                                                               |
 |           | `/dashboard/cars`, `/dashboard/cars/new`, `/dashboard/cars/[id]`, `/dashboard/cars/[id]/edit`, `/dashboard/cars/[id]/repairs` |
-|           | `/dashboard/appointments`, `/dashboard/appointments/new`, `/dashboard/appointments/[id]`                |
-|           | `/dashboard/repairs`, `/dashboard/repairs/[id]`                                                         |
+|           | `/dashboard/appointments`, `/dashboard/appointments/new`, `/dashboard/appointments/[id]`                                      |
+|           | `/dashboard/repairs`, `/dashboard/repairs/[id]`                                                                               |
 
 Dashboard routes are protected on the client by an auth guard, and the navigation and quick actions are filtered by role. All data is protected by the API.
 
@@ -455,29 +455,29 @@ Run one app only: `npm run dev:web` or `npm run dev:api`. Use `npm run dev:turbo
 
 ### API — `apps/api/.env`
 
-| Variable                        | Required | Description                                                       |
-| ------------------------------- | :------: | ----------------------------------------------------------------- |
-| `NODE_ENV`                      |    —     | `development` (default), `test` or `production`                   |
-| `PORT`                          |    —     | HTTP port (default `7777`)                                        |
-| `MONGODB_USER`, `MONGODB_PASSWORD` | ✓     | Database credentials (URL-encoded automatically)                  |
-| `MONGODB_URL`                   |    ✓     | Cluster host, e.g. `cluster0.xxxxx.mongodb.net`                   |
-| `MONGODB_DB`                    |    ✓     | Database name                                                     |
-| `CORS_ORIGINS`                  |    —     | Comma-separated allowed origins (default `http://localhost:3000`) |
-| `VERCEL_PROJECT_NAME`, `VERCEL_TEAM_SLUG` | — | Allow Vercel preview URLs of that project (`<project>-*-<team>.vercel.app`) |
-| `JWT_ACCESS_SECRET`             |    ✓     | Secret for signing access tokens (use a long random value)        |
-| `FRONTEND_URL`                  |    ✓     | Base URL used in links inside emails                              |
-| `BREVO_API_KEY`, `BREVO_FROM`   |    ✓     | Brevo API key and verified sender address                         |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | ✓ | Cloudinary credentials |
-| `CLOUDINARY_CAR_PHOTOS_FOLDER`  |    ✓     | Asset folder for car photos                                       |
+| Variable                                                               | Required | Description                                                                 |
+| ---------------------------------------------------------------------- | :------: | --------------------------------------------------------------------------- |
+| `NODE_ENV`                                                             |    —     | `development` (default), `test` or `production`                             |
+| `PORT`                                                                 |    —     | HTTP port (default `7777`)                                                  |
+| `MONGODB_USER`, `MONGODB_PASSWORD`                                     |    ✓     | Database credentials (URL-encoded automatically)                            |
+| `MONGODB_URL`                                                          |    ✓     | Cluster host, e.g. `cluster0.xxxxx.mongodb.net`                             |
+| `MONGODB_DB`                                                           |    ✓     | Database name                                                               |
+| `CORS_ORIGINS`                                                         |    —     | Comma-separated allowed origins (default `http://localhost:3000`)           |
+| `VERCEL_PROJECT_NAME`, `VERCEL_TEAM_SLUG`                              |    —     | Allow Vercel preview URLs of that project (`<project>-*-<team>.vercel.app`) |
+| `JWT_ACCESS_SECRET`                                                    |    ✓     | Secret for signing access tokens (use a long random value)                  |
+| `FRONTEND_URL`                                                         |    ✓     | Base URL used in links inside emails                                        |
+| `BREVO_API_KEY`, `BREVO_FROM`                                          |    ✓     | Brevo API key and verified sender address                                   |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` |    ✓     | Cloudinary credentials                                                      |
+| `CLOUDINARY_CAR_PHOTOS_FOLDER`                                         |    ✓     | Asset folder for car photos                                                 |
 
 The API validates the database settings at startup and exits with a clear error if they are invalid. `JWT_ACCESS_SECRET` and the Cloudinary variables are required at import time, so the API will not start without them.
 
 ### Web — `apps/web/.env.local`
 
-| Variable               | Description                                     |
-| ---------------------- | ----------------------------------------------- |
+| Variable               | Description                                       |
+| ---------------------- | ------------------------------------------------- |
 | `NEXT_PUBLIC_API_URL`  | API base URL, e.g. `http://localhost:7777/api/v1` |
-| `NEXT_PUBLIC_SITE_URL` | Public site URL, e.g. `http://localhost:3000`   |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL, e.g. `http://localhost:3000`     |
 
 Never commit real credentials or secrets.
 
@@ -487,18 +487,18 @@ Never commit real credentials or secrets.
 
 ### Root
 
-| Command                  | Description                                                        |
-| ------------------------ | ------------------------------------------------------------------ |
-| `npm run dev`            | Contracts (watch) + web + API                                      |
-| `npm run dev:web` / `dev:api` / `dev:turbo` | Run a single app / Turbopack                    |
-| `npm run build`          | Build contracts → web → API                                        |
-| `npm run build:contracts` / `build:web` / `build:api` | Build a single package                |
-| `npm run start:api`      | Start the compiled API (`apps/api/dist`)                           |
-| `npm run typecheck`      | Build contracts, then type-check every workspace                   |
-| `npm run lint`           | ESLint in every workspace                                          |
-| `npm run test`           | Tests in every workspace                                           |
-| `npm run format` / `format:check` | Prettier (write / check)                                  |
-| `npm run verify`         | Format, lint, typecheck, test and build in one go                  |
+| Command                                               | Description                                       |
+| ----------------------------------------------------- | ------------------------------------------------- |
+| `npm run dev`                                         | Contracts (watch) + web + API                     |
+| `npm run dev:web` / `dev:api` / `dev:turbo`           | Run a single app / Turbopack                      |
+| `npm run build`                                       | Build contracts → web → API                       |
+| `npm run build:contracts` / `build:web` / `build:api` | Build a single package                            |
+| `npm run start:api`                                   | Start the compiled API (`apps/api/dist`)          |
+| `npm run typecheck`                                   | Build contracts, then type-check every workspace  |
+| `npm run lint`                                        | ESLint in every workspace                         |
+| `npm run test`                                        | Tests in every workspace                          |
+| `npm run format` / `format:check`                     | Prettier (write / check)                          |
+| `npm run verify`                                      | Format, lint, typecheck, test and build in one go |
 
 ### Per workspace
 
