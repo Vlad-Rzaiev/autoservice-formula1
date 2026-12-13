@@ -20,7 +20,7 @@
       "client": "Klient",
       "phone": "Telefon",
       "service": "Usługa",
-      "duration": "Czas trwania",
+      "duration": "Data i godzina",
       "status": "Status",
       "title": "Nazwa",
       "actions": "Akcje"
@@ -83,6 +83,8 @@
       "retry": "Spróbuj ponownie",
       "date": "Data",
       "created-at": "Utworzono: {date}",
+      "unknown-client": "Nie podano imienia",
+      "unassigned-mechanic": "Jeszcze nie przypisano",
       "status": {
         "pending": "Oczekuje na potwierdzenie",
         "confirmed": "Potwierdzona",
