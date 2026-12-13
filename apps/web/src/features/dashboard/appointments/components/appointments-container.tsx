@@ -47,7 +47,7 @@ export default function AppointmentsContainer() {
     user?.userId,
   );
 
-  const appointments = data?.items ?? {};
+  const appointments = data?.items ?? [];
   const pagination = data?.pagination;
   const totalItems = pagination?.totalItems ?? 0;
 

@@ -14,18 +14,24 @@ import {
 } from './appointment.service.js';
 import { CarCollection } from '../cars/car.model.js';
 import { UserCollection } from '../user/user.model.js';
+import { ServiceCollection } from '../services/service.model.js';
+import { createServiceFixture } from '../../test/factories/service.factory.js';
 
 const createUser = async ({
   userId,
   role,
+  firstName = 'Test',
+  lastName = role,
 }: {
   userId: string;
   role: UserRole;
+  firstName?: string;
+  lastName?: string;
 }) =>
   UserCollection.create({
     userId,
-    firstName: 'Test',
-    lastName: role,
+    firstName,
+    lastName,
     photo: null,
     gender: null,
     birthDate: null,
@@ -37,13 +43,17 @@ const createUser = async ({
     isActive: true,
   });
 
-const createCar = async (ownerId: string, vin: string) =>
+const createCar = async (
+  ownerId: string,
+  vin: string,
+  licensePlate: string | null = null,
+) =>
   CarCollection.create({
     ownerId,
     brand: 'Toyota',
     model: 'Camry',
     year: 2020,
-    licensePlate: null,
+    licensePlate,
     vin,
     mileage: 100_000,
     photos: [],
@@ -63,6 +73,7 @@ const createAppointmentDocument = async ({
   clientId,
   carId,
   assignedMechanicId = null,
+  serviceId = null,
   status = 'pending',
   title = 'Oil change',
   scheduledStart = new Date('2030-06-10T10:00:00.000Z'),
@@ -71,6 +82,7 @@ const createAppointmentDocument = async ({
   clientId: string;
   carId: string;
   assignedMechanicId?: string | null;
+  serviceId?: string | null;
   status?: AppointmentStatus;
   title?: string;
   scheduledStart?: Date;
@@ -79,7 +91,7 @@ const createAppointmentDocument = async ({
   AppointmentCollection.create({
     clientId,
     carId,
-    serviceId: null,
+    serviceId,
     assignedMechanicId,
     scheduledStart,
     scheduledEnd,
@@ -281,6 +293,145 @@ describe('getAppointments', () => {
 
     expect(result.appointments).toHaveLength(1);
     expect(result.appointments[0]?.title).toBe('Brake inspection');
+  });
+
+  it('searches appointments by client full name', async () => {
+    const anna = await createUser({
+      userId: 'search-client-anna',
+      role: 'client',
+      firstName: 'Anna',
+      lastName: 'Kowalska',
+    });
+    const piotr = await createUser({
+      userId: 'search-client-piotr',
+      role: 'client',
+      firstName: 'Piotr',
+      lastName: 'Nowak',
+    });
+    const annaCar = await createCar(anna._id.toString(), 'VIN-SEARCH-ANNA');
+    const piotrCar = await createCar(piotr._id.toString(), 'VIN-SEARCH-PIOTR');
+
+    await createAppointmentDocument({
+      clientId: anna._id.toString(),
+      carId: annaCar._id.toString(),
+      title: 'Visit A',
+    });
+    await createAppointmentDocument({
+      clientId: piotr._id.toString(),
+      carId: piotrCar._id.toString(),
+      title: 'Visit B',
+    });
+
+    const result = await getAppointments(
+      { page: 1, limit: 20, search: 'anna kowalska' },
+      manager,
+    );
+
+    expect(result.appointments).toHaveLength(1);
+    expect(result.appointments[0]?.title).toBe('Visit A');
+  });
+
+  it('searches appointments by car license plate', async () => {
+    const client = await createUser({
+      userId: 'search-plate-client',
+      role: 'client',
+    });
+    const plateCar = await createCar(
+      client._id.toString(),
+      'VIN-SEARCH-PLATE-1',
+      'BY12345',
+    );
+    const otherCar = await createCar(
+      client._id.toString(),
+      'VIN-SEARCH-PLATE-2',
+      'CB99999',
+    );
+
+    await createAppointmentDocument({
+      clientId: client._id.toString(),
+      carId: plateCar._id.toString(),
+      title: 'Plate visit',
+    });
+    await createAppointmentDocument({
+      clientId: client._id.toString(),
+      carId: otherCar._id.toString(),
+      title: 'Other visit',
+    });
+
+    const result = await getAppointments(
+      { page: 1, limit: 20, search: 'by123' },
+      manager,
+    );
+
+    expect(result.appointments).toHaveLength(1);
+    expect(result.appointments[0]?.title).toBe('Plate visit');
+  });
+
+  it('searches appointments by service title', async () => {
+    const client = await createUser({
+      userId: 'search-service-client',
+      role: 'client',
+    });
+    const car = await createCar(client._id.toString(), 'VIN-SEARCH-SERVICE');
+    const service = await ServiceCollection.create(
+      createServiceFixture({
+        slug: 'brake-service',
+        translations: {
+          en: { title: 'Brake service', description: 'Brake repair.' },
+        },
+      }),
+    );
+
+    await createAppointmentDocument({
+      clientId: client._id.toString(),
+      carId: car._id.toString(),
+      serviceId: service._id.toString(),
+      title: 'Visit with service',
+    });
+    await createAppointmentDocument({
+      clientId: client._id.toString(),
+      carId: car._id.toString(),
+      title: 'Visit without service',
+      scheduledStart: new Date('2030-06-11T10:00:00.000Z'),
+      scheduledEnd: new Date('2030-06-11T11:00:00.000Z'),
+    });
+
+    const result = await getAppointments(
+      { page: 1, limit: 20, search: 'brake service' },
+      manager,
+    );
+
+    expect(result.appointments).toHaveLength(1);
+    expect(result.appointments[0]?.title).toBe('Visit with service');
+  });
+
+  it('does not expose other clients appointments through search', async () => {
+    const anna = await createUser({
+      userId: 'leak-client-anna',
+      role: 'client',
+      firstName: 'Anna',
+      lastName: 'Kowalska',
+    });
+    const piotr = await createUser({
+      userId: 'leak-client-piotr',
+      role: 'client',
+      firstName: 'Piotr',
+      lastName: 'Nowak',
+    });
+    const annaCar = await createCar(anna._id.toString(), 'VIN-LEAK-ANNA');
+
+    await createAppointmentDocument({
+      clientId: anna._id.toString(),
+      carId: annaCar._id.toString(),
+      title: 'Anna private visit',
+    });
+
+    const result = await getAppointments(
+      { page: 1, limit: 20, search: 'anna' },
+      { userId: piotr.userId, role: 'client' },
+    );
+
+    expect(result.appointments).toHaveLength(0);
   });
 
   it('returns correct pagination metadata', async () => {
