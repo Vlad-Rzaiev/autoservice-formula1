@@ -12,6 +12,7 @@ import {
   createAppointment,
   getAppointmentById,
   getAppointments,
+  getAppointmentsSummary,
   markAppointmentNoShow,
   startAppointment,
   updateAppointment,
@@ -99,6 +100,24 @@ export const updateAppointmentController: RequestHandler = async (req, res) => {
     success: true,
     message: 'Appointment successfully updated.',
     data: toAppointmentDto(appointment),
+  });
+};
+
+export const getAppointmentsSummaryController: RequestHandler = async (
+  req,
+  res,
+) => {
+  if (!req.user) {
+    throw createHttpError(401, 'Authentication required.');
+  }
+
+  const data = await getAppointmentsSummary(req.user);
+
+  res.status(200).json({
+    status: 200,
+    success: true,
+    message: 'Appointments summary successfully retrieved.',
+    data,
   });
 };
 

@@ -11,6 +11,7 @@ import {
   completeAppointment,
   cancelAppointment,
   markAppointmentNoShow,
+  getAppointmentsSummary,
 } from './appointment.service.js';
 import { CarCollection } from '../cars/car.model.js';
 import { UserCollection } from '../user/user.model.js';
@@ -922,6 +923,40 @@ describe('appointment status transitions', () => {
     ).rejects.toMatchObject({
       status: 404,
       message: 'Appointment not found.',
+    });
+  });
+});
+
+describe('getAppointmentsSummary', () => {
+  it('counts appointments by status', async () => {
+    const client = await createUser({
+      userId: 'summary-client',
+      role: 'client',
+    });
+    const car = await createCar(client._id.toString(), 'VIN-SUMMARY-1');
+
+    for (const status of [
+      'pending',
+      'pending',
+      'confirmed',
+      'in_progress',
+      'completed',
+      'cancelled',
+    ] as const) {
+      await createAppointmentDocument({
+        clientId: client._id.toString(),
+        carId: car._id.toString(),
+        status,
+      });
+    }
+
+    const summary = await getAppointmentsSummary(manager);
+
+    expect(summary).toEqual({
+      pending: 2,
+      confirmed: 1,
+      inProgress: 1,
+      completed: 1,
     });
   });
 });

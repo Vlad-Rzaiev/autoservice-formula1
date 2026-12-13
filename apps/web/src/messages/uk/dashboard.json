@@ -30,6 +30,13 @@
       "page": "Сторінка {page} із {totalPages}",
       "previous": "Попередня",
       "next": "Наступна"
+    },
+
+    "stats": {
+      "pending": "Нові",
+      "confirmed": "Підтверджені",
+      "inProgress": "В роботі",
+      "completed": "Завершені"
     }
   },
 

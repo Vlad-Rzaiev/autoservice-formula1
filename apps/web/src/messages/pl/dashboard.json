@@ -30,6 +30,13 @@
       "page": "Strona {page} z {totalPages}",
       "previous": "Poprzednia",
       "next": "Następna"
+    },
+
+    "stats": {
+      "pending": "Nowe",
+      "confirmed": "Potwierdzone",
+      "inProgress": "W trakcie",
+      "completed": "Zakończone"
     }
   },
 

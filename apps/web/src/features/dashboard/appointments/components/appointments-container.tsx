@@ -8,7 +8,10 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { useAuth } from '@/providers';
 import { useAppointments } from '../api/use-appointments';
-import type { AppointmentsListQuery } from '@autoservice/contracts';
+import type {
+  AppointmentsListQuery,
+  AppointmentStatus,
+} from '@autoservice/contracts';
 import { Container, Section } from '@/components/layout';
 import { QueryState } from '@/components/states';
 import { ListSkeleton } from '@/components/common';
@@ -26,6 +29,7 @@ export default function AppointmentsContainer() {
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
+  const [status, setStatus] = useState<AppointmentStatus | undefined>();
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
@@ -40,6 +44,7 @@ export default function AppointmentsContainer() {
     page,
     limit: PAGE_SIZE,
     ...(search ? { search } : {}),
+    ...(status ? { status } : {}),
   };
 
   const { data, isPending, isError, isFetching, refetch } = useAppointments(
@@ -83,6 +88,13 @@ export default function AppointmentsContainer() {
     next: t('pagination.next'),
   };
 
+  const handleStatusChange = (nextStatus: AppointmentStatus | undefined) => {
+    setStatus(nextStatus);
+    setPage(1);
+  };
+
+  const hasFilters = Boolean(search || status);
+
   return (
     <Section className="mt-4">
       <Container>
@@ -97,7 +109,10 @@ export default function AppointmentsContainer() {
             </p>
           </div>
 
-          <AppointmentsStatCards />
+          <AppointmentsStatCards
+            activeStatus={status}
+            onStatusChange={handleStatusChange}
+          />
 
           <AppointmentsSearch
             value={searchInput}
@@ -118,11 +133,11 @@ export default function AppointmentsContainer() {
           retryLabel={t('retry')}
           isRetrying={isFetching}
           onRetry={() => void refetch()}
-          emptyMessage={search ? t('no-results-title') : t('empty-title')}
+          emptyMessage={hasFilters ? t('no-results-title') : t('empty-title')}
           emptyDescription={
-            search ? t('no-results-description') : t('empty-description')
+            hasFilters ? t('no-results-description') : t('empty-description')
           }
-          emptyIcon={search ? faMagnifyingGlass : faScrewdriverWrench}
+          emptyIcon={hasFilters ? faMagnifyingGlass : faScrewdriverWrench}
         >
           {data && data.items.length > 0 && (
             <AppointmentsListContent

@@ -4,6 +4,7 @@ import type {
   AppointmentListItemDto,
   AppointmentsListQuery,
   AppointmentStatus,
+  AppointmentSummary,
   CreateAppointmentInput,
   UpdateAppointmentInput,
   UserRole,
@@ -679,6 +680,50 @@ export const updateAppointment = async (
   await appointment.save();
 
   return appointment.toObject() as AppointmentLeanDocument;
+};
+
+export const getAppointmentsSummary = async (currentUser: {
+  userId: string;
+  role: UserRole;
+}): Promise<AppointmentSummary> => {
+  const scope: Record<string, unknown> = {};
+
+  if (currentUser.role === 'client' || currentUser.role === 'mechanic') {
+    const user = await UserCollection.findOne({
+      userId: currentUser.userId,
+      role: currentUser.role,
+    })
+      .select('_id')
+      .lean()
+      .exec();
+
+    if (!user) {
+      throw createHttpError(404, 'User not found.');
+    }
+
+    if (currentUser.role === 'client') {
+      scope.clientId = user._id;
+    } else {
+      scope.assignedMechanicId = user._id;
+    }
+  }
+
+  const rows = await AppointmentCollection.aggregate<{
+    _id: AppointmentStatus;
+    count: number;
+  }>([
+    { $match: scope },
+    { $group: { _id: '$status', count: { $sum: 1 } } },
+  ]).exec();
+
+  const countByStatus = new Map(rows.map((row) => [row._id, row.count]));
+
+  return {
+    pending: countByStatus.get('pending') ?? 0,
+    confirmed: countByStatus.get('confirmed') ?? 0,
+    inProgress: countByStatus.get('in_progress') ?? 0,
+    completed: countByStatus.get('completed') ?? 0,
+  };
 };
 
 const changeAppointmentStatus = async (

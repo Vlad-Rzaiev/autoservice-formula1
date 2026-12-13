@@ -2,6 +2,7 @@ import z from 'zod';
 import {
   appointmentDtoSchema,
   appointmentListItemDtoSchema,
+  appointmentsSummarySchema,
 } from './appointment.schemas.js';
 import { createApiResponseSchema } from '../common/api-response.schema.js';
 
@@ -31,3 +32,7 @@ export const appointmentsListResponseSchema = createApiResponseSchema(
 
 export const appointmentResponseSchema =
   createApiResponseSchema(appointmentDtoSchema);
+
+export const appointmentsSummaryResponseSchema = createApiResponseSchema(
+  appointmentsSummarySchema,
+);

@@ -34,7 +34,7 @@ export default function AppointmentsTable({
   const format = useFormatter();
 
   return (
-    <div className="mt-6 hidden overflow-hidden rounded-xl border border-border bg-card md:block">
+    <div className="mt-6 hidden overflow-hidden rounded-xl border border-border bg-card min-[1003px]:block">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
@@ -89,6 +89,11 @@ export default function AppointmentsTable({
                     >
                       {appointment.car.brand} {appointment.car.model}
                     </Link>
+                    {appointment.car.licensePlate && (
+                      <span className="block truncate text-xs font-normal text-muted-foreground">
+                        {appointment.car.licensePlate}
+                      </span>
+                    )}
                   </TableCell>
 
                   <TableCell className="text-center">
