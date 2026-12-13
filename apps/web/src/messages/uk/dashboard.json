@@ -20,7 +20,7 @@
       "client": "Клієнт",
       "phone": "Телефон",
       "service": "Послуга",
-      "duration": "Тривалість",
+      "duration": "Дата і час",
       "status": "Статус",
       "title": "Назва",
       "actions": "Дії"
@@ -83,6 +83,8 @@
       "retry": "Спробувати ще раз",
       "date": "Дата",
       "created-at": "Створено: {date}",
+      "unknown-client": "Ім'я не вказано",
+      "unassigned-mechanic": "Ще не призначено",
       "status": {
         "pending": "Очікує підтвердження",
         "confirmed": "Підтверджено",

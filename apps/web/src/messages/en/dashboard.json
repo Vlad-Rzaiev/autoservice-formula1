@@ -20,7 +20,7 @@
       "client": "Customer",
       "phone": "Phone",
       "service": "Service",
-      "duration": "Duration",
+      "duration": "Date and time",
       "status": "Status",
       "title": "Title",
       "actions": "Actions"
@@ -84,6 +84,8 @@
       "retry": "Try again",
       "date": "Date",
       "created-at": "Created {date}",
+      "unknown-client": "Name not specified",
+      "unassigned-mechanic": "Not assigned yet",
       "status": {
         "pending": "Pending",
         "confirmed": "Confirmed",
