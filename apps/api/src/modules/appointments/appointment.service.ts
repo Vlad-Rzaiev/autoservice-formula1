@@ -80,17 +80,60 @@ export const getAppointments = async (
     resolvedAssignedMechanicId = mechanic._id.toString();
   }
 
-  const escapedSearch = search ? escapeRegex(search) : undefined;
+  let searchFilter: Record<string, unknown> = {};
 
-  const searchFilter = escapedSearch
-    ? {
+  if (search) {
+    const regex = { $regex: escapeRegex(search), $options: 'i' };
+    const tokens = search.split(/\s+/).filter(Boolean).map(escapeRegex);
+
+    const [matchedUsers, matchedCars, matchedServices] = await Promise.all([
+      UserCollection.find({
+        $and: tokens.map((token) => ({
+          $or: [
+            { firstName: { $regex: token, $options: 'i' } },
+            { lastName: { $regex: token, $options: 'i' } },
+            { phone: { $regex: token, $options: 'i' } },
+          ],
+        })),
+      })
+        .select('_id')
+        .limit(100)
+        .lean()
+        .exec(),
+      CarCollection.find({
+        $or: [{ brand: regex }, { model: regex }, { licensePlate: regex }],
+      })
+        .select('_id')
+        .limit(100)
+        .lean()
+        .exec(),
+      ServiceCollection.find({
         $or: [
-          { title: { $regex: escapedSearch, $options: 'i' } },
-          { description: { $regex: escapedSearch, $options: 'i' } },
-          { notes: { $regex: escapedSearch, $options: 'i' } },
+          { 'translations.pl.title': regex },
+          { 'translations.en.title': regex },
+          { 'translations.uk.title': regex },
         ],
-      }
-    : {};
+      })
+        .select('_id')
+        .limit(100)
+        .lean()
+        .exec(),
+    ]);
+
+    const userIds = matchedUsers.map((user) => user._id);
+
+    searchFilter = {
+      $or: [
+        { title: regex },
+        { description: regex },
+        { notes: regex },
+        { clientId: { $in: userIds } },
+        { assignedMechanicId: { $in: userIds } },
+        { carId: { $in: matchedCars.map((car) => car._id) } },
+        { serviceId: { $in: matchedServices.map((service) => service._id) } },
+      ],
+    };
+  }
 
   const scheduleFilter =
     scheduledFrom && scheduledTo
