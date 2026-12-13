@@ -9,6 +9,7 @@ import {
   createAppointmentController,
   getAppointmentByIdController,
   getAppointmentsController,
+  getAppointmentsSummaryController,
   markAppointmentNoShowController,
   startAppointmentController,
   updateAppointmentController,
@@ -22,6 +23,12 @@ import {
 const router = Router();
 
 router.get('/', authenticate, ctrlWrapper(getAppointmentsController));
+
+router.get(
+  '/summary',
+  authenticate,
+  ctrlWrapper(getAppointmentsSummaryController),
+);
 
 router.get(
   '/:appointmentId',

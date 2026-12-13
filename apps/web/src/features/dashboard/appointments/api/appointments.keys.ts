@@ -12,4 +12,7 @@ export const appointmentsKeys = {
 
   detail: (appointmentId: string, userId?: string) =>
     [...appointmentsKeys.details(), userId, appointmentId] as const,
+
+  summary: (userId?: string) =>
+    [...appointmentsKeys.all, 'summary', userId] as const,
 };

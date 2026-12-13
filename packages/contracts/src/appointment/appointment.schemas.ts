@@ -145,3 +145,12 @@ export const appointmentListItemDtoSchema = z.object({
 export type AppointmentListItemDto = z.infer<
   typeof appointmentListItemDtoSchema
 >;
+
+export const appointmentsSummarySchema = z.object({
+  pending: z.number().int().nonnegative(),
+  confirmed: z.number().int().nonnegative(),
+  inProgress: z.number().int().nonnegative(),
+  completed: z.number().int().nonnegative(),
+});
+
+export type AppointmentSummary = z.infer<typeof appointmentsSummarySchema>;
