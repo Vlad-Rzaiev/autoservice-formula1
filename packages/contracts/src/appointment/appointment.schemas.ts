@@ -31,6 +31,64 @@ export const appointmentDtoSchema = z.object({
 
 export type AppointmentDto = z.infer<typeof appointmentDtoSchema>;
 
+export const appointmentListItemDtoSchema = z.object({
+  _id: mongoObjectIdSchema,
+
+  client: z.object({
+    _id: mongoObjectIdSchema,
+    firstName: z.string().nullable(),
+    lastName: z.string().nullable(),
+    phone: z.string().nullable(),
+  }),
+
+  car: z.object({
+    _id: mongoObjectIdSchema,
+    brand: z.string(),
+    model: z.string(),
+    year: z.number(),
+    licensePlate: z.string().nullable(),
+  }),
+
+  service: z
+    .object({
+      _id: mongoObjectIdSchema,
+      slug: z.string(),
+      translations: z.object({
+        uk: z.object({ title: z.string() }),
+        en: z.object({ title: z.string() }),
+        pl: z.object({ title: z.string() }),
+      }),
+    })
+    .nullable(),
+
+  assignedMechanic: z
+    .object({
+      _id: mongoObjectIdSchema,
+      firstName: z.string().nullable(),
+      lastName: z.string().nullable(),
+    })
+    .nullable(),
+
+  scheduledStart: z.string().datetime(),
+  scheduledEnd: z.string().datetime(),
+  status: appointmentStatusSchema,
+  title: z.string(),
+});
+
+export type AppointmentListItemDto = z.infer<
+  typeof appointmentListItemDtoSchema
+>;
+
+export const appointmentDetailsDtoSchema = appointmentListItemDtoSchema.extend({
+  description: z.string().nullable(),
+  notes: z.string().nullable(),
+  repairId: mongoObjectIdSchema.nullable(),
+  createdAt: z.string().datetime(),
+  updatedAt: z.string().datetime(),
+});
+
+export type AppointmentDetailsDto = z.infer<typeof appointmentDetailsDtoSchema>;
+
 export const createAppointmentSchema = z
   .object({
     clientId: mongoObjectIdSchema.optional(),
@@ -97,54 +155,6 @@ export const appointmentsListQuerySchema = z
   );
 
 export type AppointmentsListQuery = z.infer<typeof appointmentsListQuerySchema>;
-
-export const appointmentListItemDtoSchema = z.object({
-  _id: mongoObjectIdSchema,
-
-  client: z.object({
-    _id: mongoObjectIdSchema,
-    firstName: z.string().nullable(),
-    lastName: z.string().nullable(),
-    phone: z.string().nullable(),
-  }),
-
-  car: z.object({
-    _id: mongoObjectIdSchema,
-    brand: z.string(),
-    model: z.string(),
-    year: z.number(),
-    licensePlate: z.string().nullable(),
-  }),
-
-  service: z
-    .object({
-      _id: mongoObjectIdSchema,
-      slug: z.string(),
-      translations: z.object({
-        uk: z.object({ title: z.string() }),
-        en: z.object({ title: z.string() }),
-        pl: z.object({ title: z.string() }),
-      }),
-    })
-    .nullable(),
-
-  assignedMechanic: z
-    .object({
-      _id: mongoObjectIdSchema,
-      firstName: z.string().nullable(),
-      lastName: z.string().nullable(),
-    })
-    .nullable(),
-
-  scheduledStart: z.string().datetime(),
-  scheduledEnd: z.string().datetime(),
-  status: appointmentStatusSchema,
-  title: z.string(),
-});
-
-export type AppointmentListItemDto = z.infer<
-  typeof appointmentListItemDtoSchema
->;
 
 export const appointmentsSummarySchema = z.object({
   pending: z.number().int().nonnegative(),

@@ -157,37 +157,36 @@ describe('GET /api/v1/appointments', () => {
   });
 
   it.each(['manager', 'owner'] as const)(
-    'returns appointments for an authenticated %s',
+    'returns an appointment for an authenticated %s',
     async (role) => {
       const accessToken = await getAccessToken(role);
       const clientId = await createClient();
       const car = await createCar(clientId);
 
-      await createAppointment({
+      const appointment = await createAppointment({
         clientId,
         carId: car._id.toString(),
       });
 
       const response = await request(createApp())
-        .get('/api/v1/appointments')
+        .get(`/api/v1/appointments/${appointment._id.toString()}`)
         .set(auth(accessToken))
         .expect(200);
 
       expect(response.body.success).toBe(true);
-      expect(response.body.message).toBe(
-        'Appointments successfully retrieved.',
-      );
-      expect(response.body.data.items).toHaveLength(1);
-      expect(response.body.data.items[0]).toEqual(
+      expect(response.body.message).toBe('Appointment successfully retrieved.');
+
+      expect(response.body.data).toEqual(
         expect.objectContaining({
+          _id: appointment._id.toString(),
+          title: 'Engine diagnostics',
+          status: 'pending',
           client: expect.objectContaining({
             _id: clientId,
           }),
           car: expect.objectContaining({
             _id: car._id.toString(),
           }),
-          title: 'Engine diagnostics',
-          status: 'pending',
         }),
       );
     },
@@ -393,8 +392,13 @@ describe('GET /api/v1/appointments/:appointmentId', () => {
         expect.objectContaining({
           _id: appointment._id.toString(),
           title: 'Engine diagnostics',
-          clientId,
-          carId: car._id.toString(),
+          status: 'pending',
+          client: expect.objectContaining({
+            _id: clientId,
+          }),
+          car: expect.objectContaining({
+            _id: car._id.toString(),
+          }),
         }),
       );
     },

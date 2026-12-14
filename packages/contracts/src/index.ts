@@ -307,6 +307,7 @@ export {
   appointmentsListQuerySchema,
   appointmentListItemDtoSchema,
   appointmentsSummarySchema,
+  appointmentDetailsDtoSchema,
 } from './appointment/appointment.schemas.js';
 
 export type {
@@ -317,6 +318,7 @@ export type {
   AppointmentsListQuery,
   AppointmentListItemDto,
   AppointmentSummary,
+  AppointmentDetailsDto,
 } from './appointment/appointment.schemas.js';
 
 export type {
@@ -330,6 +332,7 @@ export {
   appointmentResponseSchema,
   appointmentsListPaginationSchema,
   appointmentsSummaryResponseSchema,
+  appointmentDetailsResponseSchema,
 } from './appointment/appointment-response.schemas.js';
 
 export {

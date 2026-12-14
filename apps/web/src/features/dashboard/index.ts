@@ -40,3 +40,5 @@ export { default as ClientDetails } from './clients/components/client-details';
 export { default as ProfileDetails } from './profile/components/profile-details';
 
 export { default as AppointmentsContainer } from './appointments/components/appointments-container';
+
+export { default as AppointmentDetails } from './appointments/components/appointment-details';
