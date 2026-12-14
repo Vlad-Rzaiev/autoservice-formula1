@@ -12,6 +12,7 @@ import {
   cancelAppointment,
   markAppointmentNoShow,
   getAppointmentsSummary,
+  getAppointmentDetails,
 } from './appointment.service.js';
 import { CarCollection } from '../cars/car.model.js';
 import { UserCollection } from '../user/user.model.js';
@@ -958,5 +959,53 @@ describe('getAppointmentsSummary', () => {
       inProgress: 1,
       completed: 1,
     });
+  });
+});
+
+describe('getAppointmentDetails', () => {
+  it('returns the appointment with client and car data', async () => {
+    const client = await createUser({
+      userId: 'details-client',
+      role: 'client',
+      firstName: 'Anna',
+      lastName: 'Kowalska',
+    });
+    const car = await createCar(
+      client._id.toString(),
+      'VIN-DETAILS-1',
+      'BY12345',
+    );
+    const appointment = await createAppointmentDocument({
+      clientId: client._id.toString(),
+      carId: car._id.toString(),
+      title: 'Details visit',
+    });
+
+    const result = await getAppointmentDetails(
+      appointment._id.toString(),
+      manager,
+    );
+
+    expect(result.title).toBe('Details visit');
+    expect(result.client.firstName).toBe('Anna');
+    expect(result.car.licensePlate).toBe('BY12345');
+    expect(result.service).toBeNull();
+  });
+
+  it('forbids a client from reading another client appointment', async () => {
+    const owner = await createUser({ userId: 'details-owner', role: 'client' });
+    const other = await createUser({ userId: 'details-other', role: 'client' });
+    const car = await createCar(owner._id.toString(), 'VIN-DETAILS-2');
+    const appointment = await createAppointmentDocument({
+      clientId: owner._id.toString(),
+      carId: car._id.toString(),
+    });
+
+    await expect(
+      getAppointmentDetails(appointment._id.toString(), {
+        userId: other.userId,
+        role: 'client',
+      }),
+    ).rejects.toMatchObject({ status: 403 });
   });
 });

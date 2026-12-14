@@ -1,4 +1,5 @@
 import type {
+  AppointmentDetailsDto,
   AppointmentDto,
   AppointmentListItemDto,
 } from '@autoservice/contracts';
@@ -86,4 +87,16 @@ export const toAppointmentListItemDto = (
   scheduledEnd: appointmentLeanDocument.scheduledEnd.toISOString(),
   status: appointmentLeanDocument.status,
   title: appointmentLeanDocument.title,
+});
+
+export const toAppointmentDetailsDto = (
+  appointmentLeanDocument: AppointmentLeanDocument,
+  relations: AppointmentListRelations,
+): AppointmentDetailsDto => ({
+  ...toAppointmentListItemDto(appointmentLeanDocument, relations),
+  description: appointmentLeanDocument.description,
+  notes: appointmentLeanDocument.notes,
+  repairId: appointmentLeanDocument.repairId?.toString() ?? null,
+  createdAt: appointmentLeanDocument.createdAt.toISOString(),
+  updatedAt: appointmentLeanDocument.updatedAt.toISOString(),
 });

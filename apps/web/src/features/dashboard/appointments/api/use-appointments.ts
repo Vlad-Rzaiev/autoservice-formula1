@@ -14,7 +14,7 @@ export function useAppointments(query: AppointmentsListQuery, userId: string) {
   });
 }
 
-export function useAppointment(appointmentId: string, userId: string) {
+export function useAppointment(appointmentId: string, userId?: string) {
   return useQuery({
     queryKey: appointmentsKeys.detail(appointmentId, userId),
     queryFn: () => getAppointmentById(appointmentId),

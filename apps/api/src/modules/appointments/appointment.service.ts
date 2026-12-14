@@ -1,6 +1,7 @@
 import { Types } from 'mongoose';
 import createHttpError from 'http-errors';
 import type {
+  AppointmentDetailsDto,
   AppointmentListItemDto,
   AppointmentsListQuery,
   AppointmentStatus,
@@ -17,7 +18,10 @@ import { UserCollection } from '../user/user.model.js';
 import { escapeRegex } from '../../utils/escape-regex.js';
 import { CarCollection } from '../cars/car.model.js';
 import { ServiceCollection } from '../services/service.model.js';
-import { toAppointmentListItemDto } from './appointment.mapper.js';
+import {
+  toAppointmentDetailsDto,
+  toAppointmentListItemDto,
+} from './appointment.mapper.js';
 
 export const getAppointments = async (
   query: AppointmentsListQuery,
@@ -335,6 +339,47 @@ export const getAppointmentById = async (
   }
 
   return appointment;
+};
+
+export const getAppointmentDetails = async (
+  appointmentId: string,
+  currentUser: { userId: string; role: UserRole },
+): Promise<AppointmentDetailsDto> => {
+  const appointment = await getAppointmentById(appointmentId, currentUser);
+
+  const [client, car, service, assignedMechanic] = await Promise.all([
+    UserCollection.findById(appointment.clientId)
+      .select('_id firstName lastName phone')
+      .lean()
+      .exec(),
+    CarCollection.findById(appointment.carId)
+      .select('_id brand model year licensePlate')
+      .lean()
+      .exec(),
+    appointment.serviceId
+      ? ServiceCollection.findById(appointment.serviceId)
+          .select('_id slug translations')
+          .lean()
+          .exec()
+      : null,
+    appointment.assignedMechanicId
+      ? UserCollection.findById(appointment.assignedMechanicId)
+          .select('_id firstName lastName')
+          .lean()
+          .exec()
+      : null,
+  ]);
+
+  if (!client || !car) {
+    throw createHttpError(500, 'Appointment has missing client or car data.');
+  }
+
+  return toAppointmentDetailsDto(appointment, {
+    client,
+    car,
+    service,
+    assignedMechanic,
+  });
 };
 
 export const createAppointment = async (

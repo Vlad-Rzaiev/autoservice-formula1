@@ -1,5 +1,6 @@
 import z from 'zod';
 import {
+  appointmentDetailsDtoSchema,
   appointmentDtoSchema,
   appointmentListItemDtoSchema,
   appointmentsSummarySchema,
@@ -35,4 +36,8 @@ export const appointmentResponseSchema =
 
 export const appointmentsSummaryResponseSchema = createApiResponseSchema(
   appointmentsSummarySchema,
+);
+
+export const appointmentDetailsResponseSchema = createApiResponseSchema(
+  appointmentDetailsDtoSchema,
 );

@@ -40,6 +40,25 @@
     }
   },
 
+  "appointment": {
+    "back": "Back to appointments",
+    "description": "Description",
+    "notes": "Notes",
+    "no-service": "No service selected",
+    "open-repair": "Open repair",
+    "created": "Created",
+    "updated": "Updated",
+    "loading-state": {
+      "loading-title": "Loading appointment",
+      "loading-description": "Please wait while we load the appointment details.",
+      "error-title": "Could not load the appointment",
+      "error-description": "Something went wrong. Please try again.",
+      "retry": "Try again",
+      "empty-title": "Appointment not found",
+      "empty-description": "This appointment does not exist or you do not have access to it."
+    }
+  },
+
   "home": {
     "title": "Welcome, {name}!",
     "description": "Manage your vehicle and service maintenance in one place.",

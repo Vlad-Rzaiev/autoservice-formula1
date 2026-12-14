@@ -10,7 +10,7 @@ import {
   completeAppointment,
   confirmAppointment,
   createAppointment,
-  getAppointmentById,
+  getAppointmentDetails,
   getAppointments,
   getAppointmentsSummary,
   markAppointmentNoShow,
@@ -53,7 +53,7 @@ export const getAppointmentByIdController: RequestHandler = async (
     throw createHttpError(401, 'Authentication required.');
   }
 
-  const appointment = await getAppointmentById(
+  const appointment = await getAppointmentDetails(
     req.params.appointmentId as string,
     req.user,
   );
@@ -62,7 +62,7 @@ export const getAppointmentByIdController: RequestHandler = async (
     status: 200,
     success: true,
     message: 'Appointment successfully retrieved.',
-    data: toAppointmentDto(appointment),
+    data: appointment,
   });
 };
 

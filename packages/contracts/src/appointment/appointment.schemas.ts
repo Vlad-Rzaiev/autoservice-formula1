@@ -79,6 +79,16 @@ export type AppointmentListItemDto = z.infer<
   typeof appointmentListItemDtoSchema
 >;
 
+export const appointmentDetailsDtoSchema = appointmentListItemDtoSchema.extend({
+  description: z.string().nullable(),
+  notes: z.string().nullable(),
+  repairId: mongoObjectIdSchema.nullable(),
+  createdAt: z.string().datetime(),
+  updatedAt: z.string().datetime(),
+});
+
+export type AppointmentDetailsDto = z.infer<typeof appointmentDetailsDtoSchema>;
+
 export const createAppointmentSchema = z
   .object({
     clientId: mongoObjectIdSchema.optional(),

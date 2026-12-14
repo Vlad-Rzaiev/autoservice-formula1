@@ -40,6 +40,25 @@
     }
   },
 
+  "appointment": {
+    "back": "Wróć do wizyt",
+    "description": "Opis",
+    "notes": "Notatki",
+    "no-service": "Nie wybrano usługi",
+    "open-repair": "Otwórz naprawę",
+    "created": "Utworzono",
+    "updated": "Zaktualizowano",
+    "loading-state": {
+      "loading-title": "Ładowanie wizyty",
+      "loading-description": "Poczekaj, aż wczytamy szczegóły wizyty.",
+      "error-title": "Nie udało się wczytać wizyty",
+      "error-description": "Coś poszło nie tak. Spróbuj ponownie.",
+      "retry": "Spróbuj ponownie",
+      "empty-title": "Nie znaleziono wizyty",
+      "empty-description": "Ta wizyta nie istnieje lub nie masz do niej dostępu."
+    }
+  },
+
   "home": {
     "title": "Witaj, {name}!",
     "description": "Zarządzaj swoim samochodem i obsługą serwisową w jednym miejscu.",

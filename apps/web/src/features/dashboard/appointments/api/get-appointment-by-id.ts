@@ -1,16 +1,15 @@
 import {
-  appointmentResponseSchema,
-  type AppointmentDto,
+  appointmentDetailsResponseSchema,
+  type AppointmentDetailsDto,
 } from '@autoservice/contracts';
 import { apiClient } from '@/lib';
 
 export async function getAppointmentById(
   appointmentId: string,
-): Promise<AppointmentDto> {
+): Promise<AppointmentDetailsDto> {
   const response = await apiClient.get<unknown>(
     `/appointments/${appointmentId}`,
   );
-  const parsedResponse = appointmentResponseSchema.parse(response.data);
 
-  return parsedResponse.data;
+  return appointmentDetailsResponseSchema.parse(response.data).data;
 }
