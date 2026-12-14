@@ -1,9 +1,13 @@
-import { Section, Container } from '@/components/layout';
+import { AppointmentDetails } from '@/features/dashboard';
 
-export default async function AppointmentPage() {
-  return (
-    <Section>
-      <Container>Appointment page [id]</Container>
-    </Section>
-  );
+interface AppointmentPageProps {
+  params: Promise<{ id: string }>;
+}
+
+export default async function AppointmentPage({
+  params,
+}: AppointmentPageProps) {
+  const { id } = await params;
+
+  return <AppointmentDetails appointmentId={id} />;
 }
